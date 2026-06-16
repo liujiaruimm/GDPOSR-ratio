@@ -1,0 +1,45 @@
+export CUDA_VISIBLE_DEVICES=0
+export PYTORCH_CUDA_ALLOC_CONF=max_split_size_mb:128
+
+PYTHONPATH="$(pwd)/patches:${PYTHONPATH}" /opt/miniconda3/envs/GDPO/bin/accelerate launch --main_process_port=12345 --gpu_ids=0 --num_processes=1 GDPOSR/train/train_GDPOSR.py \
+    --pretrained_model_name_or_path="stable-diffusion-2-1-base" \
+    --basemodel_path="stable-diffusion-2-1-base" \
+    --pretrained_path="experiment/NAOSD/checkpoints/model_6000.pkl" \
+    --dataset_folder="ancient_painting_train_high_quality" \
+    --testdataset_folder="AncientPaintingVal" \
+    --resolution=512 \
+    --learning_rate=5e-5 \
+    --train_batch_size=1 \
+    --gradient_accumulation_steps=1 \
+    --gradient_checkpointing \
+    --enable_xformers_memory_efficient_attention \
+    --eval_freq 500 \
+    --checkpointing_steps 500 \
+    --max_train_steps 5000 \
+    --mixed_precision='fp16' \
+    --report_to "tensorboard" \
+    --output_dir="experiment/GDPOSR_reference_ratio_hq" \
+    --null_text_ratio=1 \
+    --lora_rank_unet_vsd=4 \
+    --lora_rank_unet=4 \
+    --lora_rank_vae=4 \
+    --lambda_lpips=2 \
+    --lambda_l2=1 \
+    --lambda_vsd=1 \
+    --lambda_vsd_lora=1 \
+    --min_dm_step_ratio=0.02 \
+    --max_dm_step_ratio=0.50 \
+    --use_vae_encode_lora \
+    --align_method="adain" \
+    --use_online_deg \
+    --deg_file_path="params_GDPO.yml" \
+    --time_step=100 \
+    --time_step_noise=250 \
+    --groupsize=4 \
+    --negative_prompt="painting, oil painting, illustration, drawing, art, sketch, oil painting, cartoon, CG Style, 3D render, unreal engine, blurring, dirty, messy, worst quality, low quality, frames, watermark, signature, jpeg artifacts,deformed, lowres, over-smooth" \
+    --use_reference_ratio_gdpo \
+    --sapo_tau_pos=1.0 \
+    --sapo_tau_neg=1.0 \
+    --sapo_ratio_clip=20.0 \
+    --sapo_eps=1e-8 \
+    --tracker_project_name "GDPOSR_reference_ratio_hq"

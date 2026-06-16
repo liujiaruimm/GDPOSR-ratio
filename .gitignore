@@ -1,0 +1,67 @@
+# ===== 模型权重 & 大型二进制文件 =====
+ckp/
+stable-diffusion-2-1-base/
+*.pkl
+*.pth
+*.bin
+*.safetensors
+*.pt
+*.onnx
+*.h5
+
+# ===== 模型权重符号链接 =====
+ckp
+
+# ===== 数据集 =====
+ancient_painting_train/
+ancient_painting_train_filtered/
+ancient_painting_train_high_quality/
+AncientPaintingVal/
+datasets/
+data/
+
+# ===== 实验输出 =====
+experiment/
+debug_output.png
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+.pytest_cache/
+.mypy_cache/
+
+# ===== 环境 =====
+.env
+.venv
+env/
+venv/
+*.local
+
+# ===== 编辑器 =====
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# ===== 日志 =====
+*.log
+logs/
+tensorboard/
+
+# ===== Jupyter =====
+.ipynb_checkpoints/
+*.ipynb
+
+# ===== 临时文件 =====
+*.tmp
+*.bak
+tmp/
+temp/
